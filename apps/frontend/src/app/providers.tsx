@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { classifyRoute } from '@/lib/routes';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from '@/context/AuthContext';
 import { makeQueryClient } from '@/lib/queryClient';
+import { warmServices } from '@/lib/api';
 import AuthGate from './components/AuthGate';
+import ImpersonationBanner from './components/ImpersonationBanner';
 import RoutePrefetcher from './components/RoutePrefetcher';
 
 // AuthGate lives here so every route is guarded by construction. Note that
@@ -24,6 +26,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(makeQueryClient);
   const pathname = usePathname() ?? '/';
 
+  useEffect(warmServices, []);
+
   // Chakra's Emotion styles break hydration on prerendered open pages.
   if (classifyRoute(pathname) === 'open') return <>{children}</>;
 
@@ -32,6 +36,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <RoutePrefetcher />
       <ChakraProvider value={defaultSystem}>
         <AuthProvider>
+          <ImpersonationBanner />
           <AuthGate>{children}</AuthGate>
         </AuthProvider>
       </ChakraProvider>

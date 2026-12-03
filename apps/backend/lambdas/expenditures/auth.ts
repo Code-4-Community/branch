@@ -1,6 +1,10 @@
-import { authenticateRequest as _authenticateRequest, loadRbacSubject } from '@branch/lambda-auth';
+import {
+  authenticateRequest as _authenticateRequest,
+  loadRbacSubject,
+  warmAuth,
+} from '@branch/lambda-auth';
 import { createAuthResolver } from '@branch/lambda-http';
-import { db } from '@branch/store';
+import { db, recordImpersonationAction } from '@branch/store';
 
 export * from '@branch/lambda-auth';
 
@@ -17,3 +21,7 @@ export async function authenticateRequest(
 export const resolveAuth = createAuthResolver(authenticateRequest, (context) =>
   loadRbacSubject(db, context),
 );
+
+export const onImpersonatedWrite = recordImpersonationAction;
+
+export const warmup = () => warmAuth(db);

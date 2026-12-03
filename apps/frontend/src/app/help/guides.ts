@@ -56,8 +56,11 @@ export const GUIDES: Guide[] = [
         image: '/help/reset-password/request-code.png',
         alt: 'Forgot password page with Request reset code highlighted',
       },
-      { text: 'Enter the code from your email and a new password.' },
-      { text: 'Click Reset Password.' },
+      {
+        text: 'Enter the code from your email and a new password, then click Reset Password.',
+        image: '/help/reset-password/new-password.png',
+        alt: 'Reset password form with Reset Password highlighted',
+      },
     ],
   },
   {
@@ -148,7 +151,7 @@ export const GUIDES: Guide[] = [
     slug: 'projects',
     title: 'Add a project',
     notes: [
-      'Staff you add can see the project and submit expenses for it.',
+      'Staff you add can see the project and submit expenses for it. To choose their role, see “Add staff to a project”.',
       'A project moves to Archived after its end date. Tick “still in progress” if it has none.',
       'Deleting a project also deletes its expenses, donations, staff and reports.',
     ],
@@ -168,6 +171,40 @@ export const GUIDES: Guide[] = [
       {
         text: 'Fill in the form and click Save.',
         image: '/help/projects/form-save.png',
+        alt: 'Project form with Save highlighted',
+      },
+    ],
+  },
+  {
+    slug: 'project-staff',
+    title: 'Add staff to a project',
+    notes: [
+      'Every person gets a role on the project: Director or Student. New staff start as Student.',
+      'A person can hold a different role on each project.',
+      'Admins see every project already, so you do not need to add them.',
+      'Click the X next to a name to take them off the project.',
+    ],
+    section: 'Projects',
+    adminOnly: true,
+    steps: [
+      {
+        text: 'Go to [Projects](/projects) and open the project, then click Edit Project. For a new project, click Add New Project.',
+        image: '/help/project-staff/edit-button.png',
+        alt: 'Project page with Edit Project highlighted',
+      },
+      {
+        text: 'Under Assigned Staff, search by name and click the person to add them.',
+        image: '/help/project-staff/search.png',
+        alt: 'Assigned Staff search with a matching name highlighted',
+      },
+      {
+        text: 'In the dropdown next to their name, choose Director or Student.',
+        image: '/help/project-staff/role.png',
+        alt: 'Role dropdown with Director highlighted',
+      },
+      {
+        text: 'Click Save.',
+        image: '/help/project-staff/save.png',
         alt: 'Project form with Save highlighted',
       },
     ],
