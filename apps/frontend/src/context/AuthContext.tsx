@@ -130,9 +130,7 @@ interface AuthContextValue {
 /*
  * Deliberately absent: register / verifyEmail / resendCode.
  *
- * The pool is admin-create-only, so those endpoints no longer exist. Onboarding
- * is POST /users -> AdminCreateUser, which returns NEW_PASSWORD_REQUIRED to the
- * login page and verifies the email server-side.
+ * The pool is admin-create-only, so those endpoints no longer exist.
  */
 
 /** Raw shape of POST /auth/login and /auth/respond-challenge (PascalCase). */

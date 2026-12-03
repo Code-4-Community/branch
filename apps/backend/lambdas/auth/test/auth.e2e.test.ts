@@ -38,7 +38,6 @@ afterAll(async () => {
 });
 
 test("seeded admins have a row but no Cognito identity", async () => {
-  // Seed rows only; signing one in needs AdminCreateUser and a cognito_sub backfill.
   const client = await pool.connect();
   try {
     const { rows } = await client.query(
